@@ -1,0 +1,45 @@
+3.	Diketahui :
+Tanggal	Produk
+01/02/2008	A
+02/05/2008	B
+09/25/2008	C
+07/13/2009	A
+05/05/2009	B
+
+Hasil diminta :
+Tahun	A	B	C
+2008	1	1	1
+2009	1	1	0
+
+Buat querynya.
+
+SELECT
+    YEAR(tanggal) AS tahun,
+    SUM(CASE WHEN produk = 'A' THEN 1 ELSE 0 END) AS A,
+    SUM(CASE WHEN produk = 'B' THEN 1 ELSE 0 END) AS B,
+    SUM(CASE WHEN produk = 'C' THEN 1 ELSE 0 END) AS C
+FROM transaksi
+GROUP BY YEAR(tanggal)
+ORDER BY tahun;
+
+5. Apa perbedaan v-if dan v-show?
+v-if -> Menampilkan / menghilangkan elemen dengan benar-benar menambah atau menghapus dari DOM.
+v-show -> Menampilkan / menyembunyikan elemen tanpa menghapus dari DOM (pakai CSS display: none).
+
+6. Sebutkan 3 bagian utama dalam sebuah komponen vue!
+  - Template : berisi tempilan deklarasi UI yang kita Buat
+  - Secript : menentukan logic komponen (Data, Methods, Computed, Props, Emits)
+  - Style : berisi tampilan khusu css
+
+7. Jelaskan fungsi routing pada vue js!
+Di Vue.js, routing berfungsi untuk mengatur navigasi antar halaman (view)
+pada Single Page Application (SPA) tanpa reload halaman browser.
+
+8. Dalam vue router terdapat parameter path dan component, jelaskan fungsinya
+-Path 
+Menentukan URL yang akan diakses di browser. Menjadi alamat halaman Dicocokkan dengan URL browser
+Bisa statis atau dinamis (parameter)
+
+-component
+Menentukan komponen Vue yang akan dirender ketika path tersebut diakses.
+Komponen ditampilkan di <router-view /> Bisa satu atau lebih komponen Bisa lazy-loaded
